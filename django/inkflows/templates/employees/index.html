@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Главная - Сотрудники</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Наши сотрудники</h1>
+        <p class="total-count">Всего сотрудников в базе: <strong>{{ total_employees }}</strong></p>
+        <p><a href="{% url 'employees:employee_list' %}">Посмотреть всех сотрудников</a></p>
+        <h2>Последние нанятые сотрудники</h2>
+        <div class="employees-grid">
+            {% for employee in employees %}
+            <div class="employee-card">
+                <a href="{% url 'employees:employee_detail' employee.pk %}">
+                    {% if employee.get_first_image %}
+                        <img src="{{ employee.get_first_image.image.url }}" alt="{{ employee.first_name }}">
+                    {% else %}
+                        <div class="no-image">Нет фото</div>
+                    {% endif %}
+                    <h3>{{ employee.first_name }} {{ employee.last_name }}</h3>
+
+                    <p><strong>Навыки:</strong>
+                        {% for skill in employee.skills.all %}
+                            {{ skill.name }}{% if not forloop.last %}, {% endif %}
+                        {% empty %}
+                            Не указаны
+                        {% endfor %}
+                    </p>
+                    <p><strong>Стаж:</strong> {{ employee.get_experience_days }} дней</p>
+                </a>
+            </div>
+            {% empty %}
+            <p>Сотрудники не найдены</p>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>

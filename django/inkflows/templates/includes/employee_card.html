@@ -1,0 +1,11 @@
+<div style="border: 1px solid #ccc; padding: 10px; margin: 10px; width: 300px;">
+    <h3>
+        {% if employee.user.first_name or employee.user.last_name %}
+            {{ employee.user.first_name }} {{ employee.user.last_name }}
+        {% else %}
+            {{ employee.user.username }}
+        {% endif %}
+    </h3>
+    <p><strong>Навыки:</strong> {{ employee.skills }}</p>
+    <a href="{% url 'employee_detail' employee.id %}">Подробнее</a>
+</div>

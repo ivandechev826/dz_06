@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Каталог сотрудников</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Каталог сотрудников</h1>
+
+        <p><a href="{% url 'employees:index' %}">Вернуться на главную</a></p>
+
+        <div class="employees-grid">
+            {% for employee in page_obj %}
+            <div class="employee-card">
+                <a href="{% url 'employees:employee_detail' employee.pk %}">
+                    {% if employee.get_first_image %}
+                        <img src="{{ employee.get_first_image.image.url }}" alt="{{ employee.first_name }}">
+                    {% else %}
+                        <div class="no-image">Нет фото</div>
+                    {% endif %}
+
+                    <h3>{{ employee.first_name }} {{ employee.last_name }}</h3>
+
+                    <p><strong>Навыки:</strong>
+                        {% for skill in employee.skills.all %}
+                            {{ skill.name }}{% if not forloop.last %}, {% endif %}
+                        {% empty %}
+                            Не указаны
+                        {% endfor %}
+                    </p>
+
+                    <p><strong>Стаж:</strong> {{ employee.get_experience_days }} дней</p>
+                </a>
+            </div>
+            {% empty %}
+            <p>Сотрудники не найдены</p>
+            {% endfor %}
+        </div>
+
+        {% if page_obj.has_other_pages %}
+        <div class="pagination">
+            {% if page_obj.has_previous %}
+                <a href="?page=1">Первая</a>
+                <a href="?page={{ page_obj.previous_page_number }}">Предыдущая</a>
+            {% endif %}
+
+            <span>Страница {{ page_obj.number }} из {{ page_obj.paginator.num_pages }}</span>
+
+            {% if page_obj.has_next %}
+                <a href="?page={{ page_obj.next_page_number }}">Следующая</a>
+                <a href="?page={{ page_obj.paginator.num_pages }}">Последняя</a>
+            {% endif %}
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>

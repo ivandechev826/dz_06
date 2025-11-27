@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Django Project{% endblock %}</title>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="{% url 'index' %}">Главная</a> |
+            <a href="{% url 'employee_list' %}">Сотрудники</a>
+            {% if user.is_authenticated %}
+                | Привет, {{ user.username }}
+            {% else %}
+                | <a href="/admin/">Войти</a>
+            {% endif %}
+        </nav>
+    </header>
+    <hr>
+
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <hr>
+    <footer>
+        <p>Мой проект Django</p>
+    </footer>
+</body>
+</html>

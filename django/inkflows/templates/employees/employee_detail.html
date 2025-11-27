@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ employee.first_name }} {{ employee.last_name }}</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <p>
+            <a href="{% url 'employees:index' %}">На главную</a> |
+            <a href="{% url 'employees:employee_list' %}">К списку</a>
+        </p>
+
+        <h1>{{ employee.first_name }} {{ employee.last_name }}</h1>
+
+        <h3>Заглавное фото:</h3>
+        {% if employee.get_first_image %}
+            <img src="{{ employee.get_first_image.image.url }}" alt="{{ employee.first_name }}" class="main-image">
+        {% else %}
+            <p>Заглавное фото отсутствует</p>
+        {% endif %}
+
+        <p><strong>Пол:</strong> {{ employee.get_gender_display }}</p>
+
+        <p><strong>Номер стола:</strong> {{ employee.table_number }}</p>
+
+        <p><strong>Стаж работы:</strong> {{ employee.get_experience_days }} дней</p>
+
+        <h3>Навыки:</h3>
+        <ul>
+            {% for skill in employee.skills.all %}
+            <li>{{ skill.name }} - {{ skill.get_level_display }}</li>
+            {% empty %}
+            <li>Навыки не указаны</li>
+            {% endfor %}
+        </ul>
+
+        <h3>Галерея изображений:</h3>
+        {% if employee.images.all %}
+        <div class="gallery">
+            {% for image in employee.images.all %}
+                <img src="{{ image.image.url }}" alt="Фото {{ forloop.counter }}">
+            {% endfor %}
+        </div>
+        {% else %}
+            <p>Изображения отсутствуют</p>
+        {% endif %}
+    </div>
+</body>
+</html>
